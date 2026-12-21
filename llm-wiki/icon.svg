@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Book base -->
+  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+  <!-- Knowledge nodes (graph connections) -->
+  <circle cx="10" cy="8" r="1.5" fill="currentColor"/>
+  <circle cx="16" cy="7" r="1.5" fill="currentColor"/>
+  <circle cx="10" cy="14" r="1.5" fill="currentColor"/>
+  <circle cx="16" cy="13" r="1.5" fill="currentColor"/>
+  <!-- Connecting lines -->
+  <line x1="11.3" y1="7.3" x2="14.7" y2="7.7"/>
+  <line x1="11.3" y2="13.3" x2="14.7" y2="13.7"/>
+  <line x1="10" y1="9.5" x2="10" y2="12.5"/>
+  <line x1="16" y1="8.5" x2="16" y2="11.5"/>
+  <line x1="11.2" y1="8.8" x2="14.5" y2="12"/>
+</svg>
