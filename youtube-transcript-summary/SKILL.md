@@ -1,5 +1,5 @@
 ---
-name: "YouTube Transcript Summary"
+name: youtube-transcript-summary
 description: "Download the transcript of a given YouTube link and summarize it. Handles tool installation, multiple fallback download methods, and produces structured summaries."
 alwaysAllow: ["Bash"]
 ---
@@ -395,6 +395,30 @@ Suggested file names in the session data folder:
 - Summary + transcript: `summary-{VIDEO_ID}-{YYYY-MM-DD}.md`
 - Transcript only: `transcript-{VIDEO_ID}-{YYYY-MM-DD}.txt`
 - Bilingual transcript: `transcript-{VIDEO_ID}-{YYYY-MM-DD}-bilingual.txt`
+
+### Save to Craft (when the user requests saving to Craft)
+
+When the user asks to save the summary to **Craft** (e.g., "youtube字幕摘要到craft"), use the `craft-docs` skill (`scripts/craft_api.py` or `craft` MCP) and follow these exact conventions:
+
+1. **Detect target folder:** Call `craft_api.py folders` first to inspect existing folders and match by video topic (e.g., tennis videos → `10-网球`, tech videos → `01-技术编程`, frontend → `02-前端开发`). Avoid fetching all documents unfiltered.
+2. **Document title format:** Match existing documents in the target folder:
+   ```
+   {YYYY-MM-DD}-{Video Title}-{VIDEO_ID}
+   ```
+3. **Mandatory 3-part document structure (all included in one doc):**
+   - **Part 1 — YAML 元数据 + STAR + R-I-S-E 简体中文结构化摘要**（包含元数据头、内容概览、详细摘要、核心洞察、概念与术语、提及资源、总结）
+   - **Part 2 — `## 🎬 原始字幕`**（放入 ` ```text ` 代码块，清理 `[Music]`/`[Applause]`/`[snorts]`/`[sighs]` 等噪声标记）
+   - **Part 3 — `## 🌐 中英对照字幕`**（放入 ` ```text ` 代码块，**必须完整逐句翻译**，不得省略；格式如下，英文原句在上、简体中文翻译在下，句间空一行，避免添加 `【英文原文】`/`【简体中文】` 等多余标签）:
+     ```text
+     English sentence 1.
+     简体中文翻译 1。
+
+     English sentence 2.
+     简体中文翻译 2。
+     ```
+4. **Domain terminology consistency:** Keep domain-specific terms consistent across the summary and bilingual subtitles (e.g., tennis biomechanics: `bevel one` → `1 号拍面`、`scap` → `肩胛骨`、`long axis` → `长轴`、`penultimate step` → `倒数第二步`、`hip hinge` → `髋部折叠`、`balanced column` → `平衡柱`、`shank` → `打框`).
+5. **Reference existing series docs when needed:** If the folder already contains videos from the same channel or series, inspect one sample document first to keep formatting consistent.
+6. **Upload & report:** Use `craft_api.py doc-create --title "<TITLE>" --folder-id "<FOLDER_ID>" --file "<MD_FILE>"` (or `append --page-id "<DOC_ID>" --position end --file "<FILE>"` for updates), and return the clickable `craftdocs://` link to the user.
 
 ## Long Transcripts
 
