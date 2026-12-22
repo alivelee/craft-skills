@@ -4,6 +4,7 @@ Reusable [Craft Agent](https://thecraftagents.com/) skills.
 
 | Skill | Description |
 |-------|-------------|
+| [craft-docs](./craft-docs) | Read, search, create, update, move, and delete Craft documents, blocks, folders, daily notes, tasks, and collections via MCP or Connect API v1. |
 | [github-repo-analysis](./github-repo-analysis) | Analyze GitHub repositories: structure, languages, activity, and insights. |
 | [jina-fetch](./jina-fetch) | Fetch web content as clean LLM-friendly markdown via Jina AI Reader CLI. |
 | [link-summary](./link-summary) | Fetch and summarize web links into concise notes. |
