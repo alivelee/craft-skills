@@ -13,8 +13,7 @@ Reusable [Craft Agent](https://thecraftagents.com/) skills.
 | [pymobiledevice3-device-operator](./pymobiledevice3-device-operator) | Operate iOS/iPadOS devices with pymobiledevice3 (diagnostics, logs, crash/sysdiagnose, files, apps, backups, DVT, WebInspector). |
 | [tennis-paper-to-xhs](./tennis-paper-to-xhs) | Convert academic tennis research papers into viral Xiaohongshu posts with 3:4 cards and structured copy. |
 | [translate-book](./translate-book) | Translate books (PDF/DOCX/EPUB) into any language using parallel sub-agents. |
-| [youtube-summarizer](./youtube-summarizer) | Extract YouTube transcripts and generate detailed summaries with the STAR + R-I-S-E framework. |
-| [youtube-transcript-summary](./youtube-transcript-summary) | Fetch YouTube transcripts and produce bilingual (EN/ZH) summaries. |
+| [youtube-transcript-summary](./youtube-transcript-summary) | Extract YouTube transcripts (bundled script + yt-dlp/WebFetch fallbacks) and produce STAR + R-I-S-E Chinese summaries with full EN/ZH bilingual subtitles, auto-saving to Obsidian or Craft. |
 
 ## Usage
 

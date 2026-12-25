@@ -1,6 +1,6 @@
 ---
 name: youtube-transcript-summary
-description: "Download the transcript of a given YouTube link and summarize it. Handles tool installation, multiple fallback download methods, and produces structured summaries."
+description: "Download YouTube transcripts and generate comprehensive, detailed Simplified Chinese summaries (STAR + R-I-S-E framework) with full EN/ZH bilingual subtitles. Supports multiple fallback extraction methods and auto-saving to Obsidian or Craft."
 alwaysAllow: ["Bash"]
 ---
 
@@ -35,12 +35,20 @@ LIB_AVAILABLE=$?
 | **B — WebFetch** | No Python OR sandboxed environment | Fetch YouTube page → extract transcript from embedded JSON |
 | **C — Manual** | YouTube blocked at network level | Ask user to paste transcript text directly |
 
-### Mode A setup (Python available, library missing)
+### Mode A setup (Bundled script & venv)
 
-If Python is available but `youtube-transcript-api` is not installed, install it:
+This skill ships with `scripts/extract-transcript.py` (compatible with both v1.x and legacy `youtube-transcript-api`). Prefer the skill's bundled `.venv` if present; otherwise fall back to system `python3`:
 
 ```bash
-pip3 install --user youtube-transcript-api
+# Resolve the skill directory (contains this SKILL.md):
+if [ -x "$SKILL_DIR/.venv/bin/python" ]; then
+  PY="$SKILL_DIR/.venv/bin/python"
+else
+  PY="python3"
+fi
+
+# If youtube-transcript-api is missing, install it:
+"$PY" -c "import youtube_transcript_api" 2>/dev/null || bash "$SKILL_DIR/scripts/install-dependencies.sh"
 ```
 
 ### Mode B setup (Sandboxed / no Python / WebFetch only)
@@ -110,23 +118,10 @@ If the URL is invalid:
 
 Verify the video exists and a transcript is accessible using the active mode.
 
-**Mode A (Python):**
+**Mode A (Bundled Python script — preferred):**
 
-```python
-from youtube_transcript_api import YouTubeTranscriptApi, TranscriptsDisabled, NoTranscriptFound
-
-try:
-    transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
-    print(f"✅ 视频可访问：{video_id}")
-    for transcript in transcript_list:
-        lang_type = "[自动生成]" if transcript.is_generated else "[手动上传]"
-        print(f"  - {transcript.language} ({transcript.language_code}) {lang_type}")
-except TranscriptsDisabled:
-    print("❌ 该视频已禁用字幕")
-except NoTranscriptFound:
-    print("❌ 未找到该视频的字幕")
-except Exception as e:
-    print(f"❌ 访问视频时出错：{e}")
+```bash
+"$PY" "$SKILL_DIR/scripts/extract-transcript.py" VIDEO_ID --list
 ```
 
 **Mode B (WebFetch):**
@@ -137,24 +132,14 @@ Use `web_fetch` to load `https://www.youtube.com/watch?v=VIDEO_ID`. Search the H
 
 Use the active mode to retrieve the transcript text.
 
-### Method A: youtube-transcript-api (preferred)
+### Method A: Bundled `extract-transcript.py` (preferred)
 
-```python
-from youtube_transcript_api import YouTubeTranscriptApi
-
-video_id = "VIDEO_ID"
-
-try:
-    # Prefer English; fall back to any available language or auto-translation
-    transcript = YouTubeTranscriptApi.get_transcript(video_id, languages=["en", "en-US", "en-GB"])
-    text = " ".join(entry["text"] for entry in transcript)
-    print("✅ 字幕提取成功")
-    print(f"📊 字幕长度：{len(text)} 字符")
-except Exception as e:
-    print(f"❌ 提取字幕时出错：{e}")
+```bash
+# English preferred with automatic fallback to English; pass another lang code if needed
+"$PY" "$SKILL_DIR/scripts/extract-transcript.py" VIDEO_ID en > "/tmp/transcript_VIDEO_ID.txt"
 ```
 
-If English is unavailable, list available transcripts and either use the original language or its auto-generated English translation. Note the language in your summary.
+If English is unavailable, run with `--list` to inspect available transcripts and pass the original language code. Note the language in your summary.
 
 ### Method B: yt-dlp (fallback for auto-generated captions)
 
@@ -314,11 +299,12 @@ Once the summary and bilingual transcript are ready, **automatically save 摘要
 
 ### Detect the vault root
 
-Check common locations in order:
-- `~/Documents/Obsidian Vault`
-- `~/Obsidian`
-- Any folder whose name contains `Obsidian` under `~/Documents`
-- If the vault cannot be auto-detected, ask the user for the absolute path once and then proceed.
+Check in order:
+1. If `~/.craft-agent/workspaces/{workspace}/sources/obsidian-vault/guide.md` exists, read it first for the vault path and folder taxonomy (prefer matching its actual folder structure on disk).
+2. `~/Documents/Obsidian Vault`
+3. `~/Obsidian`
+4. Any folder whose name contains `Obsidian` under `~/Documents`
+5. If the vault cannot be auto-detected, ask the user for the absolute path once and then proceed.
 
 ### Determine the category folder
 
@@ -442,8 +428,15 @@ For transcripts longer than the model context window:
 
 Never fabricate a summary without a real transcript.
 
+## Bundled Files
+
+- `scripts/extract-transcript.py` — Extract or list transcripts for a video ID (compatible with both v1.x and legacy `youtube-transcript-api`): `"$PY" "$SKILL_DIR/scripts/extract-transcript.py" VIDEO_ID [lang|--list]`
+- `scripts/install-dependencies.sh` — Install `youtube-transcript-api`
+- `requirements.txt` — Python dependency pin list
+
 ## Notes
 
+- Merged from `youtube-summarizer` (original author: Eric Andrade, MIT License) and `youtube-transcript-summary`.
 - Auto-generated transcripts lack punctuation and may contain errors — interpret sensibly.
 - If the user provides multiple links, process them one at a time and summarize each separately.
 - Always preserve the YAML frontmatter of this SKILL.md file.
