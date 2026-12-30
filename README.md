@@ -6,6 +6,7 @@ Reusable [Craft Agent](https://thecraftagents.com/) skills.
 |-------|-------------|
 | [craft-docs](./craft-docs) | Read, search, create, update, move, and delete Craft documents, blocks, folders, daily notes, tasks, and collections via MCP or Connect API v1. |
 | [github-repo-analysis](./github-repo-analysis) | Analyze GitHub repositories: structure, languages, activity, and insights. |
+| [ip-as-logo](./ip-as-logo) | Create original square logos in two styles: Mascot (simple personified IP characters) and App Icon (luminous contemporary app artwork with soft dimensional depth). |
 | [jina-fetch](./jina-fetch) | Fetch web content as clean LLM-friendly markdown via Jina AI Reader CLI. |
 | [link-summary](./link-summary) | Fetch and summarize web links into concise notes. |
 | [llm-wiki](./llm-wiki) | Build and maintain a persistent personal knowledge base in Obsidian using the LLM Wiki pattern. |
