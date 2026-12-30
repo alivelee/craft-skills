@@ -12,6 +12,7 @@ Reusable [Craft Agent](https://thecraftagents.com/) skills.
 | [llm-wiki](./llm-wiki) | Build and maintain a persistent personal knowledge base in Obsidian using the LLM Wiki pattern. |
 | [photo-mag-to-xhs](./photo-mag-to-xhs) | Convert photography magazine articles into viral Xiaohongshu posts with 3:4 gallery-style cards. |
 | [pymobiledevice3-device-operator](./pymobiledevice3-device-operator) | Operate iOS/iPadOS devices with pymobiledevice3 (diagnostics, logs, crash/sysdiagnose, files, apps, backups, DVT, WebInspector). |
+| [taste-skill](./taste-skill) | Design, build, or critique distinctive interfaces with brief-specific art direction, typography, spacing, and visual craft (from Leonxlnx/taste-skill). |
 | [tennis-paper-to-xhs](./tennis-paper-to-xhs) | Convert academic tennis research papers into viral Xiaohongshu posts with 3:4 cards and structured copy. |
 | [translate-book](./translate-book) | Translate books (PDF/DOCX/EPUB) into any language using parallel sub-agents. |
 | [youtube-transcript-summary](./youtube-transcript-summary) | Extract YouTube transcripts (bundled script + yt-dlp/WebFetch fallbacks) and produce STAR + R-I-S-E Chinese summaries with full EN/ZH bilingual subtitles, auto-saving to Obsidian or Craft. |
